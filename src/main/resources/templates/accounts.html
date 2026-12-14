@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking App - Accounts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/accounts}">Banking App</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:href="@{/accounts/new}">New Account</a>
+            <a class="nav-link" th:href="@{/accounts/transfer}">Transfer Funds</a>
+        </div>
+    </div>
+</nav>
+<main class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>List of Accounts</h1>
+        <a class="btn btn-primary" th:href="@{/accounts/new}">Create Account</a>
+    </div>
+    <div th:if="${#lists.isEmpty(accounts)}" class="alert alert-info">No accounts have been created yet.</div>
+    <table th:unless="${#lists.isEmpty(accounts)}" class="table table-striped table-hover table-bordered">
+        <thead class="table-dark"><tr><th>ID</th><th>Account Holder</th><th>Balance</th><th>Actions</th></tr></thead>
+        <tbody>
+        <tr th:each="account : ${accounts}">
+            <td th:text="${account.id}"></td>
+            <td th:text="${account.accountHolderName}"></td>
+            <td th:text="${#numbers.formatDecimal(account.balance, 1, 2)}"></td>
+            <td>
+                <a class="btn btn-info btn-sm" th:href="@{/accounts/{id}/view(id=${account.id})}">View</a>
+                <a class="btn btn-danger btn-sm" th:href="@{/accounts/{id}/delete(id=${account.id})}" onclick="return confirm('Delete this account?');">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
